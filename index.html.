@@ -7,50 +7,115 @@
 <title>BrawlSchool — Турниры</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#100d1c;color:white;font-family:Arial,sans-serif}
-header{text-align:center;padding:35px 15px;background:#211638}
-h1{color:#b98aff;font-size:38px;margin:5px}
+body{
+margin:0;
+background:#100b1c;
+color:white;
+font-family:Arial,sans-serif;
+}
+header{
+background:linear-gradient(135deg,#32145b,#120d20);
+padding:35px 15px;
+text-align:center;
+border-bottom:2px solid #9b54ff;
+}
+.logo{
+font-size:36px;
+font-weight:900;
+color:#c99aff;
+letter-spacing:2px;
+}
 header p{color:#ddd}
-main{max-width:600px;margin:25px auto;padding:20px}
-.card{background:#211a32;padding:22px;border-radius:18px;margin-bottom:20px}
-h2{color:#c49aff}
-input{width:100%;padding:14px;margin:7px 0;border:1px solid #55416e;border-radius:9px;background:#130f20;color:white;font-size:16px}
-button{width:100%;padding:15px;background:#8c50db;color:white;border:0;border-radius:10px;font-size:17px;font-weight:bold}
-button:active{background:#6933ad}
-.small{color:#aaa;font-size:13px;text-align:center}
+main{max-width:650px;margin:25px auto;padding:15px}
+.card{
+background:#211632;
+border:1px solid #55377b;
+border-radius:18px;
+padding:22px;
+margin-bottom:20px;
+box-shadow:0 5px 25px #0006;
+}
+h2{color:#c99aff}
+.hero{text-align:center}
+.hero h2{font-size:27px}
+.hero p{color:#ddd;line-height:1.6}
+.tag{
+display:inline-block;
+background:#6032a0;
+padding:9px 16px;
+border-radius:20px;
+}
+input{
+width:100%;
+padding:14px;
+margin:7px 0 13px;
+border:1px solid #63438b;
+border-radius:10px;
+background:#130d20;
+color:white;
+font-size:16px;
+}
+input::placeholder{color:#aaa}
+label{font-size:14px;color:#d7c5f0}
+button{
+width:100%;
+padding:16px;
+border:0;
+border-radius:12px;
+background:linear-gradient(90deg,#7136c0,#a45bfa);
+color:white;
+font-size:17px;
+font-weight:bold;
+}
+button:active{opacity:.8}
+footer{text-align:center;color:#aaa;padding:25px}
 </style>
 </head>
 <body>
 <header>
-<h1>BRAWLSCHOOL</h1>
-<p>Турниры Brawl Stars • 3 на 3</p>
+<div class="logo">BRAWLSCHOOL</div>
+<p>ТУРНИРЫ BRAWL STARS</p>
+<span class="tag">КОМАНДЫ 3 НА 3</span>
 </header>
 <main>
-<div class="card">
-<h2>🏆 Добро пожаловать!</h2>
-<p>Собери команду из трёх игроков и участвуй в турнирах Brawl Stars!</p>
+<div class="card hero">
+<h2>🏆 СТАНЬ ЧЕМПИОНОМ!</h2>
+<p>Собери команду из трёх игроков, зарегистрируйся на турнир и докажи, что ты лучший!</p>
 </div>
+
 <div class="card">
 <h2>📝 Регистрация команды</h2>
 <form id="registration">
-<input name="team" placeholder="Название команды" required>
-<input name="p1" placeholder="Ник первого игрока" required>
-<input name="id1" placeholder="Тег первого игрока" required>
-<input name="p2" placeholder="Ник второго игрока" required>
-<input name="id2" placeholder="Тег второго игрока" required>
-<input name="p3" placeholder="Ник третьего игрока" required>
-<input name="id3" placeholder="Тег третьего игрока" required>
-<input name="contact" placeholder="Твой Telegram @username" required>
-<button type="submit">Отправить заявку</button>
+<label>Название команды</label>
+<input name="team" placeholder="Например: Shadow Team" required>
+
+<h3>🎮 Первый игрок</h3>
+<input name="p1" placeholder="Игровой ник" required>
+<input name="id1" placeholder="Тег игрока (#...)" required>
+
+<h3>🎮 Второй игрок</h3>
+<input name="p2" placeholder="Игровой ник" required>
+<input name="id2" placeholder="Тег игрока (#...)" required>
+
+<h3>🎮 Третий игрок</h3>
+<input name="p3" placeholder="Игровой ник" required>
+<input name="id3" placeholder="Тег игрока (#...)" required>
+
+<label>Твой Telegram</label>
+<input name="contact" placeholder="@username" required>
+
+<button type="submit">ОТПРАВИТЬ ЗАЯВКУ</button>
 </form>
-<p id="result" class="small"></p>
+<p id="result" style="color:#c99aff;text-align:center"></p>
 </div>
-<p class="small">BrawlSchool © 2026</p>
 </main>
+<footer>BRAWLSCHOOL © 2026</footer>
+
 <script>
-document.getElementById('registration').addEventListener('submit',function(e){
+document.getElementById("registration").addEventListener("submit",function(e){
 e.preventDefault();
-document.getElementById('result').textContent='Форма готова! Подключение отправки заявок в Telegram ещё впереди.';
+document.getElementById("result").textContent=
+"Форма заполнена! Отправка заявок в Telegram будет подключена следующим шагом.";
 });
 </script>
 </body>
